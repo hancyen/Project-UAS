@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew & Bloom - Coffee and Beyond</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #1a1a1a;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+        }
+
+        /* Hero section custom height */
+        .hero-section {
+            height: calc(100vh - 80px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav h-20 flex items-center">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tighter">BREW&BLOOM.</a>
+            
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#home" class="hover:text-amber-700">Beranda</a>
+                <a href="#menu" class="hover:text-amber-700">Menu</a>
+                <a href="#about" class="hover:text-amber-700">Cerita Kami</a>
+                <a href="#location" class="hover:text-amber-700">Lokasi</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button class="bg-amber-800 text-white px-6 py-2 rounded-full text-sm font-semibold hover:bg-amber-900 transition shadow-lg">
+                    Pesan Sekarang
+                </button>
+                <button class="md:hidden text-2xl" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-20">
+        <div class="hero-section flex flex-col md:flex-row items-center container mx-auto px-6 gap-12">
+            <div class="md:w-1/2 space-y-6">
+                <span class="text-amber-800 font-bold tracking-widest uppercase text-sm">Rasakan Kesegaran Asli</span>
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight">Mulai Hari Anda dengan <span class="text-amber-800">Satu Hirupan</span> Kebahagiaan.</h1>
+                <p class="text-gray-600 text-lg max-w-md">
+                    Dari biji pilihan petani lokal hingga ke cangkir Anda. Kami menyajikan lebih dari sekadar kopi—kami menyajikan kenangan.
+                </p>
+                <div class="flex space-x-4 pt-4">
+                    <a href="#menu" class="bg-black text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition">Lihat Menu</a>
+                    <a href="#" class="border border-black px-8 py-4 rounded-full font-bold hover:bg-black hover:text-white transition">Unduh Aplikasi</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative">
+                <div class="w-full h-[400px] md:h-[550px] bg-amber-100 rounded-[2rem] overflow-hidden flex items-center justify-center">
+                    <img src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Es Kopi Susu Gula Aren" 
+                         class="object-cover w-full h-full transform hover:scale-110 transition duration-700">
+                </div>
+                <!-- Badge Promo -->
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-2xl hidden md:block">
+                    <p class="text-amber-800 font-bold text-2xl">Beli 1 Gratis 1</p>
+                    <p class="text-sm text-gray-500">Khusus pengguna aplikasi baru</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats/Values -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <h3 class="text-4xl font-bold text-amber-800">100+</h3>
+                <p class="text-gray-500 mt-2 font-medium">Gerai di Indonesia</p>
+            </div>
+            <div>
+                <h3 class="text-4xl font-bold text-amber-800">20+</h3>
+                <p class="text-gray-500 mt-2 font-medium">Varian Menu</p>
+            </div>
+            <div>
+                <h3 class="text-4xl font-bold text-amber-800">1M+</h3>
+                <p class="text-gray-500 mt-2 font-medium">Cangkir Terjual</p>
+            </div>
+            <div>
+                <h3 class="text-4xl font-bold text-amber-800">4.9</h3>
+                <p class="text-gray-500 mt-2 font-medium">Rating Pelanggan</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-bold mb-4">Menu Terlaris Kami</h2>
+                    <p class="text-gray-600">Pilihan favorit para pecinta Brew & Bloom.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button class="text-amber-800 font-bold border-b-2 border-amber-800 pb-1">Lihat Semua Menu</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="product-card bg-white p-6 rounded-3xl shadow-sm hover:shadow-xl transition group">
+                    <div class="h-64 bg-gray-100 rounded-2xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Aren Latte" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold">Kopi Susu Aren Signature</h3>
+                            <p class="text-gray-500 text-sm mt-1">Espresso, Susu Segar, Gula Aren Organik</p>
+                        </div>
+                        <span class="font-bold text-amber-800">Rp 18k</span>
+                    </div>
+                    <button class="w-full mt-6 py-3 border border-gray-200 rounded-xl font-semibold group-hover:bg-black group-hover:text-white transition">Pesan</button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="product-card bg-white p-6 rounded-3xl shadow-sm hover:shadow-xl transition group border-2 border-amber-800/20">
+                    <div class="h-64 bg-gray-100 rounded-2xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Cloud Cocoa" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold">Cloud Cocoa Velvet</h3>
+                            <p class="text-gray-500 text-sm mt-1">Cokelat Premium dengan Sea Salt Cream</p>
+                        </div>
+                        <span class="font-bold text-amber-800">Rp 25k</span>
+                    </div>
+                    <button class="w-full mt-6 py-3 bg-amber-800 text-white rounded-xl font-semibold hover:bg-amber-900 transition">Pesan</button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="product-card bg-white p-6 rounded-3xl shadow-sm hover:shadow-xl transition group">
+                    <div class="h-64 bg-gray-100 rounded-2xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551046710-23b0d2c28f06?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Matcha Bliss" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold">Matcha Zen Latte</h3>
+                            <p class="text-gray-500 text-sm mt-1">Uji Matcha murni dari Jepang</p>
+                        </div>
+                        <span class="font-bold text-amber-800">Rp 22k</span>
+                    </div>
+                    <button class="w-full mt-6 py-3 border border-gray-200 rounded-xl font-semibold group-hover:bg-black group-hover:text-white transition">Pesan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile App Promo -->
+    <section class="py-20 bg-amber-900 text-white overflow-hidden">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h2 class="text-4xl font-bold mb-6">Nikmati Kemudahan dalam Genggaman.</h2>
+                <p class="text-amber-200 text-lg mb-8 max-w-md">Pesan lebih awal, kumpulkan poin, dan nikmati promo eksklusif hanya di aplikasi Brew & Bloom.</p>
+                <div class="flex space-x-4">
+                    <div class="bg-black p-3 px-6 rounded-xl flex items-center space-x-3 cursor-pointer hover:bg-gray-900 transition border border-gray-700">
+                        <i class="fab fa-apple text-3xl"></i>
+                        <div class="text-left leading-none">
+                            <p class="text-[10px] opacity-70">Download on the</p>
+                            <p class="text-lg font-bold">App Store</p>
+                        </div>
+                    </div>
+                    <div class="bg-black p-3 px-6 rounded-xl flex items-center space-x-3 cursor-pointer hover:bg-gray-900 transition border border-gray-700">
+                        <i class="fab fa-google-play text-2xl"></i>
+                        <div class="text-left leading-none">
+                            <p class="text-[10px] opacity-70">Get it on</p>
+                            <p class="text-lg font-bold">Google Play</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center relative">
+                <div class="w-64 h-[500px] bg-black rounded-[3rem] border-8 border-gray-800 shadow-2xl overflow-hidden relative z-10">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover opacity-80" alt="Phone App">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                        <p class="text-2xl font-bold">Brew & Bloom App</p>
+                        <p class="text-xs mt-2 italic">"Your Daily Caffeine Fix"</p>
+                    </div>
+                </div>
+                <div class="absolute w-80 h-80 bg-amber-700 rounded-full blur-[100px] opacity-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-24 pb-12 border-t">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="space-y-6">
+                    <a href="#" class="text-3xl font-bold tracking-tighter">BREW&BLOOM.</a>
+                    <p class="text-gray-500">Membawa kebahagiaan ke seluruh pelosok negeri melalui secangkir kopi berkualitas.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-amber-800 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-amber-800 hover:text-white transition"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-amber-800 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Perusahaan</h4>
+                    <ul class="space-y-4 text-gray-500">
+                        <li><a href="#" class="hover:text-amber-800">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-amber-800">Karir</a></li>
+                        <li><a href="#" class="hover:text-amber-800">Franchise</a></li>
+                        <li><a href="#" class="hover:text-amber-800">Berita</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Bantuan</h4>
+                    <ul class="space-y-4 text-gray-500">
+                        <li><a href="#" class="hover:text-amber-800">Hubungi Kami</a></li>
+                        <li><a href="#" class="hover:text-amber-800">Lokasi Gerai</a></li>
+                        <li><a href="#" class="hover:text-amber-800">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="hover:text-amber-800">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Berlangganan Newsletter</h4>
+                    <p class="text-gray-500 mb-4 text-sm">Dapatkan info promo terbaru langsung di email Anda.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email Anda" class="bg-gray-100 px-4 py-3 rounded-l-xl w-full focus:outline-none border-none">
+                        <button class="bg-black text-white px-4 py-3 rounded-r-xl"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+                <p>&copy; 2024 Brew & Bloom Coffee Indonesia. Hak Cipta Dilindungi.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <p>🇮🇩 Indonesia</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling logic and mobile menu toggle can be added here
+        const menuToggle = document.getElementById('menu-toggle');
+        menuToggle.addEventListener('click', () => {
+            // Simple logic for mobile nav
+            alert('Menu mobile akan muncul di sini (Fitur Pengembangan)');
+        });
+    </script>
+</body>
+</html>
